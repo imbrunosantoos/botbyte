@@ -2,9 +2,10 @@
 __pycache__/
 *.pyc
 
-# Ignorar ambiente virtual 
+# Ignorar ambiente virtual
 venv/
 env/
+.venv/
 .env
 
 # Ignorar arquivos do sistema (Mac e Windows)
