@@ -7,7 +7,7 @@ class PriceFetcher:
             url = "https://api.uphold.com/v0/ticker/BTC-USD"
             r = requests.get(url, timeout=2).json()
             return float(r['ask']), float(r['bid']) # Retorna (Preço Compra, Preço Venda)
-        except:
+        except Exception:
             return None, None
 
     def get_binance(self):
@@ -16,7 +16,7 @@ class PriceFetcher:
             r = requests.get(url, timeout=2).json()
             p = float(r['price'])
             return p, p # Binance spot simples geralmente é preço único na API pública
-        except:
+        except Exception:
             return None, None
             
     def get_coinbase(self):
@@ -25,7 +25,7 @@ class PriceFetcher:
             r = requests.get(url, timeout=2).json()
             p = float(r['data']['amount'])
             return p, p
-        except:
+        except Exception:
             return None, None
         
 
