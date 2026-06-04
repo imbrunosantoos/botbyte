@@ -1,4 +1,5 @@
 import sqlite3
+import pandas as pd
 from datetime import datetime
 
 DB_NAME = "arbitragem.db"
@@ -35,7 +36,14 @@ def salvar_oportunidade(compra, venda, p_compra, p_venda, lucro, lucro_usd):
 def ler_historico():
     """Lê as últimas oportunidades para mostrar na tela"""
     conn = sqlite3.connect(DB_NAME)
-    import pandas as pd
     df = pd.read_sql_query("SELECT * FROM oportunidades ORDER BY id DESC LIMIT 50", conn)
     conn.close()
     return df
+
+def limpar_historico():
+    """Apaga todas as oportunidades registradas"""
+    conn = sqlite3.connect(DB_NAME)
+    c = conn.cursor()
+    c.execute("DELETE FROM oportunidades")
+    conn.commit()
+    conn.close()
