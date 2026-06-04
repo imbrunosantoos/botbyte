@@ -5,7 +5,7 @@ TAXAS_EXCHANGES = {
     'Binance': 0.001,   # 0.1%
     'UpHold': 0.00,     # cobra no spread 
     'Coinbase': 0.006,  # 0.6%
-    'KuCoin': 0.001     # 0.1%
+    'Kucoin': 0.001     # 0.1%
 }
 
 def _normalizar_preco(valor):
@@ -21,7 +21,7 @@ def _normalizar_preco(valor):
             return float(valor), float(valor) * 0.999 
             
         return None
-    except:
+    except Exception:
         return None
 
 def calcular_arbitragem(precos_brutos, investimento=100.0, taxa_fee=0.0, ignorar_rede=False):
