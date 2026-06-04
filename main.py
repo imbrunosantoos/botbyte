@@ -1,7 +1,7 @@
 import streamlit as st
 import time
 import pandas as pd
-from database import init_db, salvar_oportunidade, ler_historico
+from database import init_db, salvar_oportunidade, ler_historico, limpar_historico
 from services import PriceFetcher
 from logic import calcular_arbitragem
 import plotly.express as px
@@ -128,7 +128,7 @@ st.markdown("""
 # --- SIDEBAR NATIVA ---
 with st.sidebar:
 
-    st.image("logo.jpeg", width=844)
+    st.image("logo.jpeg", use_container_width=True)
 
     st.divider()
 
@@ -185,12 +185,7 @@ with st.sidebar:
     
     # type="primary" deixa o botão vermelho/destacado nativamente
     if st.button("🗑️ Limpar Histórico", type="primary", use_container_width=True):
-        import sqlite3
-        conn = sqlite3.connect("arbitragem.db")
-        c = conn.cursor()
-        c.execute("DELETE FROM oportunidades")
-        conn.commit()
-        conn.close()
+        limpar_historico()
         st.toast("Banco de dados limpo!", icon="✅")
         time.sleep(1)
         st.rerun()
@@ -285,9 +280,9 @@ while True:
             # CARD DE ALERTA DE LUCRO (Estilo Terminal)
             st.markdown(f"""
             <div style="background-color: rgba(0, 255, 163, 0.1); border: 1px solid #00FFA3; padding: 15px; border-radius: 5px; margin-top: 10px;">
-                <label style="color: #00FFA3; margin:0;">🚀 SINAL DE OPORTUNIDADE DETECTADO</h3>
+                <h3 style="color: #00FFA3; margin:0;">🚀 SINAL DE OPORTUNIDADE DETECTADO</h3>
                 <p style="margin:0;">BUY: <b>{oportunidade['comprar_em']}</b> | SELL: <b>{oportunidade['vender_em']}</b></p>
-                <label style="color: white; margin:0;">LUCRO: {oportunidade['lucro_pct']:.2f}% <span style="font-size: 16px;">(${oportunidade['lucro_usd']:.2f})</span></h2>
+                <h2 style="color: white; margin:0;">LUCRO: {oportunidade['lucro_pct']:.2f}% <span style="font-size: 16px;">(${oportunidade['lucro_usd']:.2f})</span></h2>
             </div>
             """, unsafe_allow_html=True)
             
