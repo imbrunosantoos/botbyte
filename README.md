@@ -119,8 +119,12 @@ involves latency, slippage, withdrawal limits and risks that this project does n
 
 ## 👤 Author & Acknowledgements
 
-Made with 💚 by **Bruno Santos** and **Team Chill** at the **BugsByte 26 hackathon**,
-University of Minho.
+Made with 💚 by **Team Chill** at the **BugsByte 26 hackathon**, University of Minho:
+
+- **Arthur Deboni**
+- **Bruno Santos**
+- **Deivid Souza**
+- **Mossi Grath**
 
 *Thanks to BugsByte and Universidade do Minho for hosting the event — and for being the
 spark behind my first project as a developer.*
